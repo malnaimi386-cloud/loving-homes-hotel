@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحزم المقدمة - Loving Homes Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 90, 43, 0.2);
+        }
+        
+        .package-header {
+            background: #8B5A2B;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .package-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .package-price {
+            background: linear-gradient(135deg, #8B5A2B, #D4A574);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+        
+        .package-price small {
+            font-size: 1rem;
+            opacity: 0.9;
+            display: block;
+        }
+        
+        .package-body {
+            padding: 25px;
+        }
+        
+        .package-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .package-body ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .package-body ul li i {
+            color: #8B5A2B;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: gold;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .click-hint {
+            text-align: center;
+            margin-top: 15px;
+            color: #8B5A2B;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+    <img src="Cute Dog Logo.png" alt="شعار Loving Homes" style="height: 70px; width: auto;">
+    <span>Loving Homes Hotel</span>
+</a>
+      
+            <ul class="nav-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="facilities.html">المرافق المقدمة</a></li>
+                <li><a href="packages.html" class="active">الحزم المقدمة</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم الحزم -->
+    <section style="padding: 120px 0 80px;">
+        <div class="container">
+            <h1 class="section-title">الحزم المقدمة</h1>
+            <p style="text-align: center; margin-bottom: 30px;">اختر الباقة المناسبة لكلبك</p>
+            
+            <div class="packages-grid">
+                <!-- الباقة المميزة -->
+                <a href="contact.html?package=vip&price=299" class="package-card">
+                    <div class="package-badge">⭐ الأكثر طلباً</div>
+                    <div class="package-header">
+                        <h3>الباقة المميزة</h3>
+                    </div>
+                    <div class="package-price">
+                        $299 <small>/ الليلة</small>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> تمشية 4 مرات يومياً</li>
+                            <li><i class="fas fa-check"></i> 4 أنشطة يومياً</li>
+                            <li><i class="fas fa-check"></i> مساحة عشب خاصة</li>
+                            <li><i class="fas fa-check"></i> تحديثات صور يومية</li>
+                            <li><i class="fas fa-check"></i> مكافآت خاصة</li>
+                        </ul>
+                        <div class="click-hint">
+                            <i class="fas fa-hand-pointer"></i> اضغط للحجز
+                        </div>
+                    </div>
+                </a>
+
+                <!-- الباقة الكلاسيكية -->
+                <a href="contact.html?package=classic&price=199" class="package-card">
+                    <div class="package-header">
+                        <h3>الباقة الكلاسيكية</h3>
+                    </div>
+                    <div class="package-price">
+                        $199 <small>/ الليلة</small>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> تمشية 3 مرات يومياً</li>
+                            <li><i class="fas fa-check"></i> 3 أنشطة يومياً</li>
+                            <li><i class="fas fa-check"></i> حظيرة لعب داخلية</li>
+                            <li><i class="fas fa-check"></i> منطقة استرخاء</li>
+                            <li><i class="fas fa-check"></i> جلسة حلاقة</li>
+                        </ul>
+                        <div class="click-hint">
+                            <i class="fas fa-hand-pointer"></i> اضغط للحجز
+                        </div>
+                    </div>
+                </a>
+
+                <!-- باقة اليوم -->
+                <a href="contact.html?package=day&price=99" class="package-card">
+                    <div class="package-header">
+                        <h3>باقة اليوم</h3>
+                    </div>
+                    <div class="package-price">
+                        $99 <small>/ اليوم</small>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> تمشية مرتين يومياً</li>
+                            <li><i class="fas fa-check"></i> منطقة لعب خارجية</li>
+                            <li><i class="fas fa-check"></i> مسار رشاقة</li>
+                            <li><i class="fas fa-check"></i> حفر في الرمل</li>
+                        </ul>
+                        <div class="click-hint">
+                            <i class="fas fa-hand-pointer"></i> اضغط للحجز
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- حزم مخصصة -->
+            <div class="custom-package" style="background: linear-gradient(135deg, #8B5A2B, #D4A574); padding: 40px; border-radius: 20px; text-align: center; color: white; margin-top: 40px;">
+                <h2 style="font-size: 2rem;">حزم مخصصة</h2>
+                <p style="font-size: 1.2rem;">للإقامات الطويلة أو الكلاب ذات الاحتياجات الخاصة</p>
+                <div style="font-size: 2rem; font-weight: bold; margin: 15px 0;">
+                    $ حسب الطلب
+                </div>
+                <a href="contact.html?package=custom" class="btn btn-primary" style="background: white; color: #8B5A2B; padding: 12px 30px; display: inline-block; border-radius: 50px; text-decoration: none;">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Loving Homes Hotel - هونغ كونغ</p>
+        </div>
+    </footer>
+
+            <!-- ملاحظة العملة -->
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                <p><i class="fas fa-info-circle" style="color: #8B5A2B;"></i> جميع الأسعار بالدولار الأمريكي (USD). يتم الدفع عبر بطاقات الائتمان، PayPal، أو التحويل البنكي.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // رسالة ترحيب عند النقر على الباقة (اختياري)
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // يمكن إضافة تأثير قبل الانتقال
+                console.log('تم اختيار باقة:', this.querySelector('h3').textContent);
+                
+
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>اتصل بنا - Loving Homes Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* تنسيقات إضافية لصفحة الاتصال */
+        .contact-page {
+            padding: 120px 0 80px;
+        }
+        
+        .faq-section {
+            margin-top: 60px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .faq-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .faq-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faq-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* للغة الإنجليزية */
+        html[dir="ltr"] .info-item {
+            flex-direction: row;
+        }
+        
+        html[dir="ltr"] .info-item i {
+            margin-left: 0;
+            margin-right: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .newsletter-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+            
+            .newsletter-form button {
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تخطي للقائمة (للوصولية) -->
+    <a href="#main-content" class="skip-link" data-translate="skip_to_content">تخطى إلى المحتوى الرئيسي</a>
+
+    <!-- شريط تسهيل الوصول -->
+    <div class="accessibility-toolbar">
+        <div class="toolbar-section">
+            <button onclick="increaseFontSize()" title="تكبير الخط">
+                <i class="fas fa-search-plus"></i> <span data-translate="font_plus">أ+</span>
+            </button>
+            <button onclick="decreaseFontSize()" title="تصغير الخط">
+                <i class="fas fa-search-minus"></i> <span data-translate="font_minus">أ-</span>
+            </button>
+            <span class="font-size-indicator" id="font-size-indicator">100%</span>
+        </div>
+        
+        <div class="toolbar-section">
+            <button onclick="toggleHighContrast()" title="تباين عالي">
+                <i class="fas fa-adjust"></i> <span data-translate="high_contrast">تباين</span>
+            </button>
+            <button onclick="toggleGrayscale()" title="تدرج رمادي">
+                <i class="fas fa-palette"></i> <span data-translate="grayscale">رمادي</span>
+            </button>
+            <button onclick="resetAccessibility()" title="إعادة ضبط">
+                <i class="fas fa-undo"></i> <span data-translate="reset">إعادة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+    <img src="Cute Dog Logo.png" alt="شعار Loving Homes" style="height: 70px; width: auto;">
+    <span>Loving Homes Hotel</span>
+</a>
+            
+            <!-- أزرار تغيير اللغة -->
+            <div class="language-switcher">
+                <button onclick="changeLanguage('ar')" class="lang-btn" id="lang-ar">🇸🇦 عربي</button>
+                <button onclick="changeLanguage('en')" class="lang-btn" id="lang-en">🇬🇧 English</button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="facilities.html" data-translate="facilities">المرافق المقدمة</a></li>
+                <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                <li><a href="contact.html" class="active" data-translate="contact">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <header class="hero" style="padding: 100px 0 50px;" id="main-content">
+        <div class="container">
+            <h1 data-translate="contact_title">اتصل بنا</h1>
+            <p data-translate="contact_subtitle">نحن هنا للإجابة على استفساراتك ومساعدتك في أي وقت</p>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة الاتصال -->
+    <section class="contact-page">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- نموذج الاتصال -->
+                <div class="contact-form">
+                    <h2><i class="fas fa-paper-plane"></i> <span data-translate="send_message">أرسل لنا رسالة</span></h2>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-translate="full_name">الاسم الكامل *</label>
+                            <input type="text" id="name" name="name" required data-translate="name_placeholder" placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-translate="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" required data-translate="email_placeholder" placeholder="example@domain.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" data-translate="phone">رقم الجوال</label>
+                            <input type="tel" id="phone" name="phone" data-translate="phone_placeholder" placeholder="05xxxxxxxx">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service" data-translate="service_type">نوع الخدمة المطلوبة</label>
+                            <select id="service" name="service">
+                                <option value="" data-translate="select_service">اختر الخدمة</option>
+                                <option value="boarding" data-translate="boarding">مبيت فندقي</option>
+                                <option value="walking" data-translate="walking">تمشية يومية</option>
+                                <option value="grooming" data-translate="grooming">تجميل واستحمام</option>
+                                <option value="training" data-translate="training">تدريب سلوكي</option>
+                                <option value="other" data-translate="other">استفسار عام</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" data-translate="message">الرسالة *</label>
+                            <textarea id="message" name="message" required data-translate="message_placeholder" placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="agree" required>
+                                <span data-translate="agree_terms">أوافق على الشروط والأحكام وسياسة الخصوصية</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-send"></i> <span data-translate="send_button">إرسال الرسالة</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- معلومات الاتصال -->
+                <div class="contact-info">
+                    <h2 data-translate="contact_info">معلومات التواصل</h2>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 data-translate="address_title">العنوان</h3>
+                            <p data-translate="address_text">حي النرجس، الرياض<br>المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h3 data-translate="phone_title">رقم الجوال / واتساب</h3>
+                            <p>+966 50 123 4567<br>+966 55 987 6543</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-translate="email_title">البريد الإلكتروني</h3>
+                            <p>info@lovinghomes.com<br>booking@lovinghomes.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3 data-translate="working_hours">ساعات العمل</h3>
+                            <p data-translate="working_hours_text">السبت - الخميس: 24 ساعة<br>الجمعة: 2:00 م - 10:00 م</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <h3 data-translate="follow_us">تابعنا على</h3>
+                            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                                <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                                <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                                <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-snapchat"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!-- خريطة الموقع - هونغ كونغ، فيكتوريا بيك -->
+<div class="map-container">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.815902222222!2d114.143474!3d22.2758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3403ff5b9d9b9b9b%3A0x9b9b9b9b9b9b9b!2sVictoria%20Peak!5e0!3m2!1sar!2shk!4v1620000000000!5m2!1sar!2shk" 
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+</div>
+            </div>
+
+            <!-- أسئلة شائعة -->
+            <div class="faq-section">
+                <h2 class="section-title" data-translate="faq_title">أسئلة شائعة</h2>
+                
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <h3>
+                            <i class="fas fa-question-circle"></i> <span data-translate="faq1_title">كيف أحجز؟</span>
+                        </h3>
+                        <p data-translate="faq1_text">يمكنك الحجز عن طريق تعبئة النموذج أعلاه أو الاتصال بنا مباشرة على الرقم +966 50 123 4567</p>
+                    </div>
+
+                    <div class="faq-card">
+                        <h3>
+                            <i class="fas fa-question-circle"></i> <span data-translate="faq2_title">ما هي طرق الدفع؟</span>
+                        </h3>
+                        <p data-translate="faq2_text">نقبل الدفع نقداً، بطاقات الائتمان، والتحويل البنكي</p>
+                    </div>
+
+                    <div class="faq-card">
+                        <h3>
+                            <i class="fas fa-question-circle"></i> <span data-translate="faq3_title">هل يمكن زيارة المكان؟</span>
+                        </h3>
+                        <p data-translate="faq3_text">نعم، نرحب بزيارتكم في أي وقت خلال ساعات العمل الرسمية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النشرة البريدية -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 20px;" data-translate="newsletter_title">اشترك في نشرتنا البريدية</h2>
+            <p style="margin-bottom: 30px;" data-translate="newsletter_text">احصل على آخر العروض والنصائح للعناية بكلابك</p>
+            
+            <form class="newsletter-form">
+                <input type="email" data-translate="newsletter_placeholder" placeholder="أدخل بريدك الإلكتروني">
+                <button type="submit" data-translate="newsletter_button">اشتراك</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="https://i.ibb.co/XkW7BqR/Loving-Homes-Hotel.png" alt="Loving Homes Hotel Logo" style="height: 45px; margin-bottom: 15px;">
+                    <p data-translate="footer_desc">نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quick_links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                        <li><a href="about.html" data-translate="about">من نحن</a></li>
+                        <li><a href="facilities.html" data-translate="facilities">المرافق المقدمة</a></li>
+                        <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                        <li><a href="contact.html" data-translate="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="contact_info">معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +852 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-translate="address">فيكتوريا بيك</span></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="working_hours">ساعات العمل</h4>
+                    <ul>
+                        <li data-translate="hours_week">السبت - الخميس: 24 ساعة</li>
+                        <li data-translate="hours_friday">الجمعة: 2:00 م - 10:00 م</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><span data-translate="rights">جميع الحقوق محفوظة</span> &copy; 2024 Loving Homes Hotel</p>
+                <p><span data-translate="designed_by">تصميم وتطوير</span>: [MOHAMMAD IBRAHIM]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== نظام اللغات المتعددة =====
+        const translations = {
+            ar: {
+                skip_to_content: "تخطى إلى المحتوى الرئيسي",
+                font_plus: "أ+",
+                font_minus: "أ-",
+                high_contrast: "تباين",
+                grayscale: "رمادي",
+                reset: "إعادة",
+                site_name: "Loving Homes Hotel",
+                home: "الرئيسية",
+                about: "من نحن",
+                facilities: "المرافق المقدمة",
+                packages: "الحزم المقدمة",
+                contact: "اتصل بنا",
+                contact_title: "اتصل بنا",
+                contact_subtitle: "نحن هنا للإجابة على استفساراتك ومساعدتك في أي وقت",
+                send_message: "أرسل لنا رسالة",
+                full_name: "الاسم الكامل *",
+                name_placeholder: "أدخل اسمك الكامل",
+                email: "البريد الإلكتروني *",
+                email_placeholder: "example@domain.com",
+                phone: "رقم الجوال",
+                phone_placeholder: "05xxxxxxxx",
+                service_type: "نوع الخدمة المطلوبة",
+                select_service: "اختر الخدمة",
+                boarding: "مبيت فندقي",
+                walking: "تمشية يومية",
+                grooming: "تجميل واستحمام",
+                training: "تدريب سلوكي",
+                other: "استفسار عام",
+                message: "الرسالة *",
+                message_placeholder: "اكتب رسالتك هنا...",
+                agree_terms: "أوافق على الشروط والأحكام وسياسة الخصوصية",
+                send_button: "إرسال الرسالة",
+                contact_info: "معلومات التواصل",
+                address_title: "العنوان",
+                address_text: "      فيكتوريا بيك    ",
+                phone_title: "رقم الجوال / واتساب",
+                email_title: "البريد الإلكتروني",
+                working_hours: "ساعات العمل",
+                working_hours_text: "السبت - الخميس: 24 ساعة\nالجمعة: 2:00 م - 10:00 م",
+                follow_us: "تابعنا على",
+                faq_title: "أسئلة شائعة",
+                faq1_title: "كيف أحجز؟",
+                faq1_text: "يمكنك الحجز عن طريق تعبئة النموذج أعلاه أو الاتصال بنا مباشرة على الرقم +966 50 123 4567",
+                faq2_title: "ما هي طرق الدفع؟",
+                faq2_text: "نقبل الدفع نقداً، بطاقات الائتمان، والتحويل البنكي",
+                faq3_title: "هل يمكن زيارة المكان؟",
+                faq3_text: "نعم، نرحب بزيارتكم في أي وقت خلال ساعات العمل الرسمية",
+                newsletter_title: "اشترك في نشرتنا البريدية",
+                newsletter_text: "احصل على آخر العروض والنصائح للعناية بكلابك",
+                newsletter_placeholder: "أدخل بريدك الإلكتروني",
+                newsletter_button: "اشتراك",
+                footer_desc: "نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة",
+                quick_links: "روابط سريعة",
+                address: " فيكتوريا بيك      ",
+                hours_week: "السبت - الخميس: 24 ساعة",
+                hours_friday: "الجمعة: 2:00 م - 10:00 م",
+                rights: "جميع الحقوق محفوظة",
+                designed_by: "تصميم وتطوير"
+            },
+            en: {
+                skip_to_content: "Skip to main content",
+                font_plus: "A+",
+                font_minus: "A-",
+                high_contrast: "Contrast",
+                grayscale: "Grayscale",
+                reset: "Reset",
+                site_name: "Loving Homes Hotel",
+                home: "Home",
+                about: "About Us",
+                facilities: "Facilities",
+                packages: "Packages",
+                contact: "Contact Us",
+                contact_title: "Contact Us",
+                contact_subtitle: "We are here to answer your inquiries and help you anytime",
+                send_message: "Send us a message",
+                full_name: "Full Name *",
+                name_placeholder: "Enter your full name",
+                email: "Email *",
+                email_placeholder: "example@domain.com",
+                phone: "Phone Number",
+                phone_placeholder: "05xxxxxxxx",
+                service_type: "Service Type",
+                select_service: "Select service",
+                boarding: "Boarding",
+                walking: "Daily Walking",
+                grooming: "Grooming",
+                training: "Training",
+                other: "General Inquiry",
+                message: "Message *",
+                message_placeholder: "Write your message here...",
+                agree_terms: "I agree to the terms and conditions and privacy policy",
+                send_button: "Send Message",
+                contact_info: "Contact Information",
+                address_title: "Address",
+                address_text: "Al Narjis District, Riyadh\nSaudi Arabia",
+                phone_title: "Mobile / WhatsApp",
+                email_title: "Email",
+                working_hours: "Working Hours",
+                working_hours_text: "Saturday - Thursday: 24 hours\nFriday: 2:00 PM - 10:00 PM",
+                follow_us: "Follow Us",
+                faq_title: "Frequently Asked Questions",
+                faq1_title: "How to book?",
+                faq1_text: "You can book by filling out the form above or contacting us directly at +966 50 123 4567",
+                faq2_title: "Payment methods?",
+                faq2_text: "We accept cash, credit cards, and bank transfer",
+                faq3_title: "Can we visit?",
+                faq3_text: "Yes, we welcome your visit at any time during official working hours",
+                newsletter_title: "Subscribe to our newsletter",
+                newsletter_text: "Get the latest offers and tips for your dog's care",
+                newsletter_placeholder: "Enter your email",
+                newsletter_button: "Subscribe",
+                footer_desc: "We provide the perfect care for your dogs in a warm and safe environment",
+                quick_links: "Quick Links",
+                address: "Riyadh, Saudi Arabia",
+                hours_week: "Saturday - Thursday: 24 hours",
+                hours_friday: "Friday: 2:00 PM - 10:00 PM",
+                rights: "All Rights Reserved",
+                designed_by: "Designed and Developed by"
+            }
+        };
+
+        let currentLang = 'ar';
+        let accessibilitySettings = {
+            fontSize: 100,
+            highContrast: false,
+            grayscale: false
+        };
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // تغيير اتجاه الصفحة
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                document.getElementById('lang-ar').classList.add('active');
+                document.getElementById('lang-en').classList.remove('active');
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                document.getElementById('lang-en').classList.add('active');
+                document.getElementById('lang-ar').classList.remove('active');
+            }
+            
+            // تحديث النصوص
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else if (element.tagName === 'OPTION') {
+                        element.textContent = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // ===== خيارات تسهيل الوصول =====
+        function increaseFontSize() {
+            accessibilitySettings.fontSize += 10;
+            if (accessibilitySettings.fontSize > 200) accessibilitySettings.fontSize = 200;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function decreaseFontSize() {
+            accessibilitySettings.fontSize -= 10;
+            if (accessibilitySettings.fontSize < 70) accessibilitySettings.fontSize = 70;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function toggleHighContrast() {
+            accessibilitySettings.highContrast = !accessibilitySettings.highContrast;
+            applyAccessibility();
+        }
+
+        function toggleGrayscale() {
+            accessibilitySettings.grayscale = !accessibilitySettings.grayscale;
+            applyAccessibility();
+        }
+
+        function resetAccessibility() {
+            accessibilitySettings = {
+                fontSize: 100,
+                highContrast: false,
+                grayscale: false
+            };
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = '100%';
+        }
+
+        function applyAccessibility() {
+            const root = document.documentElement;
+            
+            // تغيير حجم الخط
+            root.style.fontSize = accessibilitySettings.fontSize + '%';
+            
+            // تباين عالي
+            if (accessibilitySettings.highContrast) {
+                root.style.setProperty('--primary-color', '#000000');
+                root.style.setProperty('--secondary-color', '#ffffff');
+                root.style.setProperty('--text-dark', '#000000');
+                root.style.setProperty('--text-light', '#333333');
+                root.style.setProperty('--white', '#ffffff');
+                root.style.setProperty('--bg-light', '#f0f0f0');
+            } else {
+                root.style.setProperty('--primary-color', '#8B5A2B');
+                root.style.setProperty('--secondary-color', '#D4A574');
+                root.style.setProperty('--text-dark', '#333');
+                root.style.setProperty('--text-light', '#666');
+                root.style.setProperty('--white', '#fff');
+                root.style.setProperty('--bg-light', '#f9f9f9');
+            }
+            
+            // تدرج رمادي
+            if (accessibilitySettings.grayscale) {
+                root.style.filter = 'grayscale(100%)';
+            } else {
+                root.style.filter = 'none';
+            }
+            
+            localStorage.setItem('accessibility', JSON.stringify(accessibilitySettings));
+        }
+
+        // تحميل الإعدادات المحفوظة
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferred-language') || 'ar';
+            changeLanguage(savedLang);
+            
+            const savedAccessibility = localStorage.getItem('accessibility');
+            if (savedAccessibility) {
+                accessibilitySettings = JSON.parse(savedAccessibility);
+                applyAccessibility();
+                document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>المرافق المقدمة - Loving Homes Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .services-page {
+            padding: 120px 0 80px;
+        }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .facility-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .facility-card i {
+            font-size: 3rem;
+            color: #8B5A2B;
+            margin-bottom: 20px;
+        }
+        
+        .facility-card h3 {
+            color: #8B5A2B;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .facility-card p {
+            color: #666;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        /* للغة الإنجليزية */
+        html[dir="ltr"] .facility-card {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- تخطي للقائمة (للوصولية) -->
+    <a href="#main-content" class="skip-link" data-translate="skip_to_content">تخطى إلى المحتوى الرئيسي</a>
+
+    <!-- شريط تسهيل الوصول -->
+    <div class="accessibility-toolbar">
+        <div class="toolbar-section">
+            <button onclick="increaseFontSize()" title="تكبير الخط">
+                <i class="fas fa-search-plus"></i> <span data-translate="font_plus">أ+</span>
+            </button>
+            <button onclick="decreaseFontSize()" title="تصغير الخط">
+                <i class="fas fa-search-minus"></i> <span data-translate="font_minus">أ-</span>
+            </button>
+            <span class="font-size-indicator" id="font-size-indicator">100%</span>
+        </div>
+        
+        <div class="toolbar-section">
+            <button onclick="toggleHighContrast()" title="تباين عالي">
+                <i class="fas fa-adjust"></i> <span data-translate="high_contrast">تباين</span>
+            </button>
+            <button onclick="toggleGrayscale()" title="تدرج رمادي">
+                <i class="fas fa-palette"></i> <span data-translate="grayscale">رمادي</span>
+            </button>
+            <button onclick="resetAccessibility()" title="إعادة ضبط">
+                <i class="fas fa-undo"></i> <span data-translate="reset">إعادة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="container">
+             <a href="index.html" class="logo">
+    <img src="Cute Dog Logo.png" alt="شعار Loving Homes" style="height: 70px; width: auto;">
+    <span>Loving Homes Hotel</span>
+</a>
+      
+            
+            <!-- أزرار تغيير اللغة -->
+            <div class="language-switcher">
+                <button onclick="changeLanguage('ar')" class="lang-btn" id="lang-ar">🇸🇦 عربي</button>
+                <button onclick="changeLanguage('en')" class="lang-btn" id="lang-en">🇬🇧 English</button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="facilities.html" class="active" data-translate="facilities">المرافق المقدمة</a></li>
+                <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                <li><a href="contact.html" data-translate="contact">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <header class="hero" style="padding: 100px 0 50px;" id="main-content">
+        <div class="container">
+            <h1 data-translate="facilities_title">المرافق المقدمة</h1>
+            <p data-translate="facilities_subtitle">نوفر أفضل المرافق لراحة كلبكم</p>
+        </div>
+    </header>
+
+    <!-- قسم المرافق -->
+    <section class="services-page">
+        <div class="container">
+            <h2 class="section-title" data-translate="our_facilities">المرافق المقدمة</h2>
+            
+            <div class="facilities-grid">
+                <!-- 1. صالة حلاقة ومنتجع -->
+                <div class="facility-card">
+                    <i class="fas fa-cut"></i>
+                    <h3 data-translate="facility1_title">صالة حلاقة ومنتجع</h3>
+                    <p data-translate="facility1_desc">صالة متكاملة للحلاقة والتجميل والاسترخاء</p>
+                </div>
+
+                <!-- 2. غرف متطورة -->
+                <div class="facility-card">
+                    <i class="fas fa-bed"></i>
+                    <h3 data-translate="facility2_title">غرف مزودة بتدفئة تحت الأرضية وتلفزيون</h3>
+                    <p data-translate="facility2_desc">غرف فاخرة مع تدفئة تحت الأرضية وتلفزيون لمشاهدة البرامج</p>
+                </div>
+
+                <!-- 3. خدمة التوصيل -->
+                <div class="facility-card">
+                    <i class="fas fa-shuttle-van"></i>
+                    <h3 data-translate="facility3_title">خدمة التوصيل من وإلى المكان</h3>
+                    <p data-translate="facility3_desc">سيارات مجهزة وآمنة لنقل كلبكم</p>
+                </div>
+
+                <!-- 4. مراعي خارجية آمنة -->
+                <div class="facility-card">
+                    <i class="fas fa-tree"></i>
+                    <h3 data-translate="facility4_title">مراعي خارجية آمنة</h3>
+                    <p data-translate="facility4_desc">مساحات خضراء واسعة وآمنة للعب والجري</p>
+                </div>
+
+                <!-- 5. خدمات بيطرية 24 ساعة -->
+                <div class="facility-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3 data-translate="facility5_title">خدمات بيطرية متاحة على مدار 24 ساعة</h3>
+                    <p data-translate="facility5_desc">أطباء بيطريون متاحون طوال اليوم</p>
+                </div>
+
+                <!-- 6. مراقبة الحيوانات الأليفة -->
+                <div class="facility-card">
+                    <i class="fas fa-video"></i>
+                    <h3 data-translate="facility6_title">مراقبة الحيوانات الأليفة</h3>
+                    <p data-translate="facility6_desc">كاميرات مراقبة في جميع الغرف</p>
+                </div>
+
+                <!-- 7. التمشية في الغابات -->
+                <div class="facility-card">
+                    <i class="fas fa-hiking"></i>
+                    <h3 data-translate="facility7_title">التمشية في الغابات</h3>
+                    <p data-translate="facility7_desc">نزهات يومية في الغابات القريبة</p>
+                </div>
+
+                <!-- 8. مساحة لعب خاصة -->
+                <div class="facility-card">
+                    <i class="fas fa-futbol"></i>
+                    <h3 data-translate="facility8_title">مساحة لعب خاصة</h3>
+                    <p data-translate="facility8_desc">مساحات لعب خاصة لكل كلب</p>
+                </div>
+
+                <!-- 9. حظيرة لعب داخلية -->
+                <div class="facility-card">
+                    <i class="fas fa-home"></i>
+                    <h3 data-translate="facility9_title">حظيرة لعب داخلية</h3>
+                    <p data-translate="facility9_desc">منطقة لعب داخلية مغلقة ومكيفة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-paw"></i> <span data-translate="site_name">Loving Homes Hotel</span></h3>
+                    <p data-translate="footer_desc">نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quick_links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                        <li><a href="about.html" data-translate="about">من نحن</a></li>
+                        <li><a href="facilities.html" data-translate="facilities">المرافق المقدمة</a></li>
+                        <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                        <li><a href="contact.html" data-translate="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="contact_info">معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +852 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-translate="address">فيكتوريا بيك</span></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="working_hours">ساعات العمل</h4>
+                    <ul>
+                        <li data-translate="hours_week">السبت - الخميس: 24 ساعة</li>
+                        <li data-translate="hours_friday">الجمعة: 2:00 م - 10:00 م</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><span data-translate="rights">جميع الحقوق محفوظة</span> &copy; 2024 Loving Homes Hotel</p>
+                <p><span data-translate="designed_by">تصميم وتطوير</span>: [MOAHAMMAD IBRAHIM]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== نظام اللغات المتعددة =====
+        const translations = {
+            ar: {
+                skip_to_content: "تخطى إلى المحتوى الرئيسي",
+                font_plus: "أ+",
+                font_minus: "أ-",
+                high_contrast: "تباين",
+                grayscale: "رمادي",
+                reset: "إعادة",
+                site_name: "Loving Homes Hotel",
+                home: "الرئيسية",
+                about: "من نحن",
+                facilities: "المرافق المقدمة",
+                packages: "الحزم المقدمة",
+                contact: "اتصل بنا",
+                facilities_title: "المرافق المقدمة",
+                facilities_subtitle: "نوفر أفضل المرافق لراحة كلبكم",
+                our_facilities: "المرافق المقدمة",
+                
+                // المرافق التسعة
+                facility1_title: "صالة حلاقة ومنتجع",
+                facility1_desc: "صالة متكاملة للحلاقة والتجميل والاسترخاء",
+                facility2_title: "غرف مزودة بتدفئة تحت الأرضية وتلفزيون",
+                facility2_desc: "غرف فاخرة مع تدفئة تحت الأرضية وتلفزيون لمشاهدة البرامج",
+                facility3_title: "خدمة التوصيل من وإلى المكان",
+                facility3_desc: "سيارات مجهزة وآمنة لنقل كلبكم",
+                facility4_title: "مراعي خارجية آمنة",
+                facility4_desc: "مساحات خضراء واسعة وآمنة للعب والجري",
+                facility5_title: "خدمات بيطرية متاحة على مدار 24 ساعة",
+                facility5_desc: "أطباء بيطريون متاحون طوال اليوم",
+                facility6_title: "مراقبة الحيوانات الأليفة",
+                facility6_desc: "كاميرات مراقبة في جميع الغرف",
+                facility7_title: "التمشية في الغابات",
+                facility7_desc: "نزهات يومية في الغابات القريبة",
+                facility8_title: "مساحة لعب خاصة",
+                facility8_desc: "مساحات لعب خاصة لكل كلب",
+                facility9_title: "حظيرة لعب داخلية",
+                facility9_desc: "منطقة لعب داخلية مغلقة ومكيفة",
+                
+                footer_desc: "نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة",
+                quick_links: "روابط سريعة",
+                contact_info: "معلومات الاتصال",
+                address: " فيكتوريا بيك      ",
+                working_hours: "ساعات العمل",
+                hours_week: "السبت - الخميس: 24 ساعة",
+                hours_friday: "الجمعة: 2:00 م - 10:00 م",
+                rights: "جميع الحقوق محفوظة",
+                designed_by: "تصميم وتطوير"
+            },
+            en: {
+                skip_to_content: "Skip to main content",
+                font_plus: "A+",
+                font_minus: "A-",
+                high_contrast: "Contrast",
+                grayscale: "Grayscale",
+                reset: "Reset",
+                site_name: "Loving Homes Hotel",
+                home: "Home",
+                about: "About Us",
+                facilities: "Facilities",
+                packages: "Packages",
+                contact: "Contact Us",
+                facilities_title: "Our Facilities",
+                facilities_subtitle: "We provide the best facilities for your dog's comfort",
+                our_facilities: "Our Facilities",
+                
+                // 9 Facilities in English
+                facility1_title: "Grooming Salon & Spa",
+                facility1_desc: "Complete grooming, beauty, and relaxation salon",
+                facility2_title: "Advanced Rooms with Underfloor Heating & TV",
+                facility2_desc: "Luxury rooms with underfloor heating and TV for entertainment",
+                facility3_title: "Pickup & Drop-off Service",
+                facility3_desc: "Equipped and safe vehicles to transport your dog",
+                facility4_title: "Safe Outdoor Pastures",
+                facility4_desc: "Wide and safe green spaces for play and running",
+                facility5_title: "24/7 Veterinary Services",
+                facility5_desc: "Veterinarians available around the clock",
+                facility6_title: "Pet Monitoring",
+                facility6_desc: "Surveillance cameras in all rooms",
+                facility7_title: "Forest Walks",
+                facility7_desc: "Daily walks in nearby forests",
+                facility8_title: "Private Play Area",
+                facility8_desc: "Private play spaces for each dog",
+                facility9_title: "Indoor Play Barn",
+                facility9_desc: "Closed and air-conditioned indoor play area",
+                
+                footer_desc: "We provide the perfect care for your dogs in a warm and safe environment",
+                quick_links: "Quick Links",
+                contact_info: "Contact Info",
+                address: "Riyadh, Saudi Arabia",
+                working_hours: "Working Hours",
+                hours_week: "Saturday - Thursday: 24 hours",
+                hours_friday: "Friday: 2:00 PM - 10:00 PM",
+                rights: "All Rights Reserved",
+                designed_by: "Designed and Developed by"
+            }
+        };
+
+        let currentLang = 'ar';
+        let accessibilitySettings = {
+            fontSize: 100,
+            highContrast: false,
+            grayscale: false
+        };
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // تغيير اتجاه الصفحة
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                document.getElementById('lang-ar').classList.add('active');
+                document.getElementById('lang-en').classList.remove('active');
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                document.getElementById('lang-en').classList.add('active');
+                document.getElementById('lang-ar').classList.remove('active');
+            }
+            
+            // تحديث النصوص
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // ===== خيارات تسهيل الوصول =====
+        function increaseFontSize() {
+            accessibilitySettings.fontSize += 10;
+            if (accessibilitySettings.fontSize > 200) accessibilitySettings.fontSize = 200;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function decreaseFontSize() {
+            accessibilitySettings.fontSize -= 10;
+            if (accessibilitySettings.fontSize < 70) accessibilitySettings.fontSize = 70;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function toggleHighContrast() {
+            accessibilitySettings.highContrast = !accessibilitySettings.highContrast;
+            applyAccessibility();
+        }
+
+        function toggleGrayscale() {
+            accessibilitySettings.grayscale = !accessibilitySettings.grayscale;
+            applyAccessibility();
+        }
+
+        function resetAccessibility() {
+            accessibilitySettings = {
+                fontSize: 100,
+                highContrast: false,
+                grayscale: false
+            };
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = '100%';
+        }
+
+        function applyAccessibility() {
+            const root = document.documentElement;
+            
+            // تغيير حجم الخط
+            root.style.fontSize = accessibilitySettings.fontSize + '%';
+            
+            // تباين عالي
+            if (accessibilitySettings.highContrast) {
+                root.style.setProperty('--primary-color', '#000000');
+                root.style.setProperty('--secondary-color', '#ffffff');
+                root.style.setProperty('--text-dark', '#000000');
+                root.style.setProperty('--text-light', '#333333');
+                root.style.setProperty('--white', '#ffffff');
+                root.style.setProperty('--bg-light', '#f0f0f0');
+            } else {
+                root.style.setProperty('--primary-color', '#8B5A2B');
+                root.style.setProperty('--secondary-color', '#D4A574');
+                root.style.setProperty('--text-dark', '#333');
+                root.style.setProperty('--text-light', '#666');
+                root.style.setProperty('--white', '#fff');
+                root.style.setProperty('--bg-light', '#f9f9f9');
+            }
+            
+            // تدرج رمادي
+            if (accessibilitySettings.grayscale) {
+                root.style.filter = 'grayscale(100%)';
+            } else {
+                root.style.filter = 'none';
+            }
+            
+            localStorage.setItem('accessibility', JSON.stringify(accessibilitySettings));
+        }
+
+        // تحميل الإعدادات المحفوظة
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferred-language') || 'ar';
+            changeLanguage(savedLang);
+            
+            const savedAccessibility = localStorage.getItem('accessibility');
+            if (savedAccessibility) {
+                accessibilitySettings = JSON.parse(savedAccessibility);
+                applyAccessibility();
+                document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+            }
+        });
+    </script>
+</body>
+</html>

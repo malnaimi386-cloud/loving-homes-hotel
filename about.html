@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>من نحن - Loving Homes Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* تنسيقات إضافية لصفحة من نحن */
+        .about-page {
+            padding: 120px 0 80px;
+        }
+        
+        .about-story {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+        
+        .about-story h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .about-story p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .value-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .value-card p {
+            color: var(--text-light);
+        }
+        
+        .team-section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin: 50px 0 30px;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .team-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .member-image i {
+            font-size: 5rem;
+            color: var(--white);
+        }
+        
+        .team-member h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .team-member .position {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .team-member p {
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- تخطي للقائمة (للوصولية) -->
+    <a href="#main-content" class="skip-link" data-translate="skip_to_content">تخطى إلى المحتوى الرئيسي</a>
+
+    <!-- شريط تسهيل الوصول -->
+    <div class="accessibility-toolbar">
+        <div class="toolbar-section">
+            <button onclick="increaseFontSize()" title="تكبير الخط">
+                <i class="fas fa-search-plus"></i> <span data-translate="font_plus">أ+</span>
+            </button>
+            <button onclick="decreaseFontSize()" title="تصغير الخط">
+                <i class="fas fa-search-minus"></i> <span data-translate="font_minus">أ-</span>
+            </button>
+            <span class="font-size-indicator" id="font-size-indicator">100%</span>
+        </div>
+        
+        <div class="toolbar-section">
+            <button onclick="toggleHighContrast()" title="تباين عالي">
+                <i class="fas fa-adjust"></i> <span data-translate="high_contrast">تباين</span>
+            </button>
+            <button onclick="toggleGrayscale()" title="تدرج رمادي">
+                <i class="fas fa-palette"></i> <span data-translate="grayscale">رمادي</span>
+            </button>
+            <button onclick="resetAccessibility()" title="إعادة ضبط">
+                <i class="fas fa-undo"></i> <span data-translate="reset">إعادة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+    <img src="Cute Dog Logo.png" alt="شعار Loving Homes" style="height: 70px; width: auto;">
+    <span>Loving Homes Hotel</span>
+</a>
+            
+            <!-- أزرار تغيير اللغة -->
+            <div class="language-switcher">
+                <button onclick="changeLanguage('ar')" class="lang-btn" id="lang-ar">🇸🇦 عربي</button>
+                <button onclick="changeLanguage('en')" class="lang-btn" id="lang-en">🇬🇧 English</button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                <li><a href="about.html" class="active" data-translate="about">من نحن</a></li>
+                <li><a href="facilities.html" data-translate="facilities">المرافق المقدمة</a></li>
+                <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                <li><a href="contact.html" data-translate="contact">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- محتوى صفحة من نحن -->
+    <section class="about-page" id="main-content">
+        <div class="container">
+            <h1 class="section-title" data-translate="about_title">من نحن</h1>
+            
+            <!-- قصتنا -->
+            <div class="about-story">
+                <h2 data-translate="our_story">قصتنا</h2>
+                <p data-translate="story_text1">تأسس Loving Homes Hotel عام 2020 بحب وشغف لتقديم أفضل رعاية للكلاب. بدأت الفكرة عندما لاحظنا صعوبة أصحاب الكلاب في إيجاد مكان آمن ومريح لترك كلابهم عند السفر أو الانشغال.</p>
+                <p data-translate="story_text2">قررنا إنشاء مكان يكون بمثابة بيت دافئ لكلبكم، نوفر فيه كل سبل الراحة والاهتمام. بدأنا بفريق صغير من محبي الكلاب، واليوم لدينا فريق متكامل من المتخصصين في رعاية وتدريب الكلاب.</p>
+                <p data-translate="story_text3">نفخر بأننا استطعنا بناء سمعة ممتازة وثقة كبيرة من عملائنا خلال هذه السنوات، ونعدكم دائماً بتقديم الأفضل لكلابكم.</p>
+            </div>
+
+            <!-- رؤيتنا -->
+            <div class="about-story">
+                <h2 data-translate="our_vision">رؤيتنا</h2>
+                <p data-translate="vision_text">أن نكون الوجهة الأولى والأكثر ثقة في مجال رعاية الكلاب في هونغ كونغ، وأن نضع معايير جديدة للعناية بالكلاب تجمع بين الاحترافية والحب الحقيقي لهذه الكائنات الوفية.</p>
+            </div>
+
+            <!-- قيمنا -->
+            <div class="about-story">
+                <h2 data-translate="our_values">قيمنا</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-heart"></i>
+                        <h3 data-translate="value1_title">الحب والعطف</h3>
+                        <p data-translate="value1_text">نعامل كل كلب كأنه فرد من عائلتنا</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3 data-translate="value2_title">الأمان</h3>
+                        <p data-translate="value2_text">نوفر بيئة آمنة تماماً لكلابكم</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-star"></i>
+                        <h3 data-translate="value3_title">الاحترافية</h3>
+                        <p data-translate="value3_text">فريق مدرب ومتخصص في العناية بالكلاب</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فريق العمل -->
+            <h2 class="team-section-title" data-translate="team_title">فريق العمل</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 data-translate="member1_name">أحمد محمد</h3>
+                    <p class="position" data-translate="member1_position">المؤسس والمدير العام</p>
+                    <p data-translate="member1_bio">خبرة 10 سنوات في مجال رعاية الحيوانات الأليفة وشغف كبير بالكلاب</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 data-translate="member2_name">د. سارة أحمد</h3>
+                    <p class="position" data-translate="member2_position">طبيبة بيطرية</p>
+                    <p data-translate="member2_bio">متخصصة في صحة وسلوك الكلاب، تشرف على الرعاية الصحية لكلابكم</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                    <h3 data-translate="member3_name">خالد العمر</h3>
+                    <p class="position" data-translate="member3_position">مدرب كلاب محترف</p>
+                    <p data-translate="member3_bio">مدرب معتمد بخبرة 8 سنوات في تدريب الكلاب وتعديل السلوك</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3 data-translate="member4_name">نورة سعد</h3>
+                    <p class="position" data-translate="member4_position">أخصائية تجميل كلاب</p>
+                    <p data-translate="member4_bio">متخصصة في العناية بالفرو والتجميل بأحدث الأساليب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="https://i.ibb.co/XkW7BqR/Loving-Homes-Hotel.png" alt="Loving Homes Hotel Logo" style="height: 45px; margin-bottom: 15px;">
+                    <p data-translate="footer_desc">نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quick_links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                        <li><a href="about.html" data-translate="about">من نحن</a></li>
+                        <li><a href="facilities.html" data-translate="facilities">المرافق المقدمة</a></li>
+                        <li><a href="packages.html" data-translate="packages">الحزم المقدمة</a></li>
+                        <li><a href="contact.html" data-translate="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="contact_info">معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +852 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-translate="address"> فيكتوريا بيك</span></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="working_hours">ساعات العمل</h4>
+                    <ul>
+                        <li data-translate="hours_week">السبت - الخميس: 24 ساعة</li>
+                        <li data-translate="hours_friday">الجمعة: 2:00 م - 10:00 م</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><span data-translate="rights">جميع الحقوق محفوظة</span> &copy; 2024 Loving Homes Hotel</p>
+                <p><span data-translate="designed_by">تصميم وتطوير</span>: [MOHAMMAD IBRAHIM]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== نظام اللغات المتعددة =====
+        const translations = {
+            ar: {
+                skip_to_content: "تخطى إلى المحتوى الرئيسي",
+                font_plus: "أ+",
+                font_minus: "أ-",
+                high_contrast: "تباين",
+                grayscale: "رمادي",
+                reset: "إعادة",
+                site_name: "Loving Homes Hotel",
+                home: "الرئيسية",
+                about: "من نحن",
+                facilities: "المرافق المقدمة",
+                packages: "الحزم المقدمة",
+                contact: "اتصل بنا",
+                about_title: "من نحن",
+                our_story: "قصتنا",
+                story_text1: "تأسس Loving Homes Hotel عام 2020 بحب وشغف لتقديم أفضل رعاية للكلاب. بدأت الفكرة عندما لاحظنا صعوبة أصحاب الكلاب في إيجاد مكان آمن ومريح لترك كلابهم عند السفر أو الانشغال.",
+                story_text2: "قررنا إنشاء مكان يكون بمثابة بيت دافئ لكلبكم، نوفر فيه كل سبل الراحة والاهتمام. بدأنا بفريق صغير من محبي الكلاب، واليوم لدينا فريق متكامل من المتخصصين في رعاية وتدريب الكلاب.",
+                story_text3: "نفخر بأننا استطعنا بناء سمعة ممتازة وثقة كبيرة من عملائنا خلال هذه السنوات، ونعدكم دائماً بتقديم الأفضل لكلابكم.",
+                our_vision: "رؤيتنا",
+                vision_text: "أن نكون الوجهة الأولى والأكثر ثقة في مجال رعاية الكلاب في المملكة، وأن نضع معايير جديدة للعناية بالكلاب تجمع بين الاحترافية والحب الحقيقي لهذه الكائنات الوفية.",
+                our_values: "قيمنا",
+                value1_title: "الحب والعطف",
+                value1_text: "نعامل كل كلب كأنه فرد من عائلتنا",
+                value2_title: "الأمان",
+                value2_text: "نوفر بيئة آمنة تماماً لكلابكم",
+                value3_title: "الاحترافية",
+                value3_text: "فريق مدرب ومتخصص في العناية بالكلاب",
+                team_title: "فريق العمل",
+                member1_name: "أحمد محمد",
+                member1_position: "المؤسس والمدير العام",
+                member1_bio: "خبرة 10 سنوات في مجال رعاية الحيوانات الأليفة وشغف كبير بالكلاب",
+                member2_name: "د. سارة أحمد",
+                member2_position: "طبيبة بيطرية",
+                member2_bio: "متخصصة في صحة وسلوك الكلاب، تشرف على الرعاية الصحية لكلابكم",
+                member3_name: "خالد العمر",
+                member3_position: "مدرب كلاب محترف",
+                member3_bio: "مدرب معتمد بخبرة 8 سنوات في تدريب الكلاب وتعديل السلوك",
+                member4_name: "نورة سعد",
+                member4_position: "أخصائية تجميل كلاب",
+                member4_bio: "متخصصة في العناية بالفرو والتجميل بأحدث الأساليب",
+                footer_desc: "نقدم الرعاية المثالية لكلابك في بيئة دافئة وآمنة",
+                quick_links: "روابط سريعة",
+                contact_info: "معلومات الاتصال",
+                address: "  فيكتوريا بيك ",
+                working_hours: "ساعات العمل",
+                hours_week: "السبت - الخميس: 24 ساعة",
+                hours_friday: "الجمعة: 2:00 م - 10:00 م",
+                rights: "جميع الحقوق محفوظة",
+                designed_by: "تصميم وتطوير"
+            },
+            en: {
+                skip_to_content: "Skip to main content",
+                font_plus: "A+",
+                font_minus: "A-",
+                high_contrast: "Contrast",
+                grayscale: "Grayscale",
+                reset: "Reset",
+                site_name: "Loving Homes Hotel",
+                home: "Home",
+                about: "About Us",
+                facilities: "Facilities",
+                packages: "Packages",
+                contact: "Contact Us",
+                about_title: "About Us",
+                our_story: "Our Story",
+                story_text1: "Loving Homes Hotel was founded in 2020 with love and passion to provide the best care for dogs. The idea started when we noticed how difficult it was for dog owners to find a safe and comfortable place for their dogs when traveling or busy.",
+                story_text2: "We decided to create a place that would be a warm home for your dog, providing all means of comfort and attention. We started with a small team of dog lovers, and today we have a complete team of specialists in dog care and training.",
+                story_text3: "We are proud that we have built an excellent reputation and great trust from our clients over the years, and we always promise to provide the best for your dogs.",
+                our_vision: "Our Vision",
+                vision_text: "To be the first and most trusted destination in the field of dog care in the Kingdom, and to set new standards for dog care that combine professionalism and genuine love for these loyal creatures.",
+                our_values: "Our Values",
+                value1_title: "Love & Care",
+                value1_text: "We treat every dog as a member of our family",
+                value2_title: "Safety",
+                value2_text: "We provide a completely safe environment for your dogs",
+                value3_title: "Professionalism",
+                value3_text: "Trained and specialized team in dog care",
+                team_title: "Our Team",
+                member1_name: "Ahmed Mohammed",
+                member1_position: "Founder & General Manager",
+                member1_bio: "10 years of experience in pet care with great passion for dogs",
+                member2_name: "Dr. Sara Ahmed",
+                member2_position: "Veterinarian",
+                member2_bio: "Specialized in dog health and behavior, oversees the health care of your dogs",
+                member3_name: "Khaled Al-Omar",
+                member3_position: "Professional Dog Trainer",
+                member3_bio: "Certified trainer with 8 years of experience in dog training and behavior modification",
+                member4_name: "Noura Saad",
+                member4_position: "Dog Grooming Specialist",
+                member4_bio: "Specialized in coat care and grooming with the latest techniques",
+                footer_desc: "We provide the perfect care for your dogs in a warm and safe environment",
+                quick_links: "Quick Links",
+                contact_info: "Contact Info",
+                address: "Riyadh, Saudi Arabia",
+                working_hours: "Working Hours",
+                hours_week: "Saturday - Thursday: 24 hours",
+                hours_friday: "Friday: 2:00 PM - 10:00 PM",
+                rights: "All Rights Reserved",
+                designed_by: "Designed and Developed by"
+            }
+        };
+
+        let currentLang = 'ar';
+        let accessibilitySettings = {
+            fontSize: 100,
+            highContrast: false,
+            grayscale: false
+        };
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // تغيير اتجاه الصفحة
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                document.getElementById('lang-ar').classList.add('active');
+                document.getElementById('lang-en').classList.remove('active');
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                document.getElementById('lang-en').classList.add('active');
+                document.getElementById('lang-ar').classList.remove('active');
+            }
+            
+            // تحديث النصوص
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // ===== خيارات تسهيل الوصول =====
+        function increaseFontSize() {
+            accessibilitySettings.fontSize += 10;
+            if (accessibilitySettings.fontSize > 200) accessibilitySettings.fontSize = 200;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function decreaseFontSize() {
+            accessibilitySettings.fontSize -= 10;
+            if (accessibilitySettings.fontSize < 70) accessibilitySettings.fontSize = 70;
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+        }
+
+        function toggleHighContrast() {
+            accessibilitySettings.highContrast = !accessibilitySettings.highContrast;
+            applyAccessibility();
+        }
+
+        function toggleGrayscale() {
+            accessibilitySettings.grayscale = !accessibilitySettings.grayscale;
+            applyAccessibility();
+        }
+
+        function resetAccessibility() {
+            accessibilitySettings = {
+                fontSize: 100,
+                highContrast: false,
+                grayscale: false
+            };
+            applyAccessibility();
+            document.getElementById('font-size-indicator').textContent = '100%';
+        }
+
+        function applyAccessibility() {
+            const root = document.documentElement;
+            
+            // تغيير حجم الخط
+            root.style.fontSize = accessibilitySettings.fontSize + '%';
+            
+            // تباين عالي
+            if (accessibilitySettings.highContrast) {
+                root.style.setProperty('--primary-color', '#000000');
+                root.style.setProperty('--secondary-color', '#ffffff');
+                root.style.setProperty('--text-dark', '#000000');
+                root.style.setProperty('--text-light', '#333333');
+                root.style.setProperty('--white', '#ffffff');
+                root.style.setProperty('--bg-light', '#f0f0f0');
+            } else {
+                root.style.setProperty('--primary-color', '#8B5A2B');
+                root.style.setProperty('--secondary-color', '#D4A574');
+                root.style.setProperty('--text-dark', '#333');
+                root.style.setProperty('--text-light', '#666');
+                root.style.setProperty('--white', '#fff');
+                root.style.setProperty('--bg-light', '#f9f9f9');
+            }
+            
+            // تدرج رمادي
+            if (accessibilitySettings.grayscale) {
+                root.style.filter = 'grayscale(100%)';
+            } else {
+                root.style.filter = 'none';
+            }
+            
+            localStorage.setItem('accessibility', JSON.stringify(accessibilitySettings));
+        }
+
+        // تحميل الإعدادات المحفوظة
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferred-language') || 'ar';
+            changeLanguage(savedLang);
+            
+            const savedAccessibility = localStorage.getItem('accessibility');
+            if (savedAccessibility) {
+                accessibilitySettings = JSON.parse(savedAccessibility);
+                applyAccessibility();
+                document.getElementById('font-size-indicator').textContent = accessibilitySettings.fontSize + '%';
+            }
+        });
+    </script>
+</body>
+</html>
